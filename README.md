@@ -193,3 +193,7 @@ What would change to run LendLoop in production:
 - **Rate limiting:** the anonymous tool list and the HTTP routes have none. Both are served by Convex directly (the browser calls the public list on the Convex URL, and n8n calls the routes on the `.convex.site` URL), so the limit has to be added there, not in front of the Next.js app.
 - **Photos:** a photo link works for anyone who has it, without signing in, until the photo is deleted; only signed-in users are given links. An upload link has no size or type limit of its own, so the 5 MB and type rules apply to attached photos only; a file that is uploaded but never attached stays in storage, and there is no upload rate limit or cleanup job. The file type is whatever the browser declared. Someone who learned another user's storage id could attach that file to their own listing or reach the delete that follows a rejected upload, and so delete it; ids are random and only sent to the owner.
 - **Delivery:** notifications and reminders are logged mock messages. Sending real ones needs a contact address for each person, which the app deliberately does not store, so that changes the data-minimization stance. The error workflow only logs; point it at a real alert channel.
+
+## License
+MIT License
+
